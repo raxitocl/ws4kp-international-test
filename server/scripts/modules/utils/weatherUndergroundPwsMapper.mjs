@@ -5,9 +5,14 @@ import {
 
 export default class WeatherUndergroundPwsMapper {
 	static mapsPWSRequestToWeatherBody(pwsDataObject) {
+		const parsedDate = new Date(pwsDataObject.dateutc);
+		const lastUpdated = Number.isNaN(parsedDate.getTime())
+			? new Date().toISOString()
+			: parsedDate.toISOString();
+
 		return {
 			locationCity: pwsDataObject.ID,
-			lastUpdated: new Date(pwsDataObject.dateutc).toISOString(),
+			lastUpdated,
 			windDirection: directionToNSEW(pwsDataObject.winddir),
 			windSpeed: mphtoKph(pwsDataObject.windspeedmph),
 			windGust: mphtoKph(pwsDataObject.windgustmph),

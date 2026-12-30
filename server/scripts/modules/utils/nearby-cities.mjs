@@ -38,9 +38,6 @@ export default class NearbyCities {
 		const finalResult = new Set();
 
 		const defaultHeaders = new Headers({
-			'User-Agent': 'ws4kp-international/1.0 (https://mwood77.github.io/ws4kp-international)',
-			Origin: 'https://mwood77.github.io',
-			'Access-Control-Allow-Origin': '*',
 			'x-ws4kp': await createToken(),
 		});
 

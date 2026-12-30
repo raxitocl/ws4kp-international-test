@@ -169,22 +169,22 @@ Formatted weather data is passed into each "view controller" through their const
 Lastly, `ws4kp-international` utilizes a customized instance of [`cors-anywhere`](https://github.com/Rob--W/cors-anywhere) to manage CORS on some APIs. This instance of `cors-anywhere` is owned and managed by me (@mwood77), and is only available to this project. It does not collect any personally identifiable information (PII) and can only interact with the Wikidata API. Features that use this proxy are not enabled by default - the proxy is only utilized when "**Experimental Features**" are enabled.
 
 ## Run Your WeatherStar
-There are a lot of CORS considerations and issues with api.weather.gov that are easiest to deal with by running a local server to see this in action (or use the live link above). You'll need Node.js >12.0 to run the local server.
+There are a lot of CORS considerations and issues with external APIs that are easiest to deal with by running a local server to see this in action (or use the live link above). You'll need Node.js >=20 to run the local server.
 
 ### To run via Node locally:
 ```
-git clone https://github.com/mwood77/ws4kp-international.git
-cd ws4kp
+git clone https://github.com/raxitocl/ws4kp-international-test.git
+cd ws4kp-international-test
 npm i
 npm run start
 ```
 
 ### To run via Docker: 
 ```
-docker run -p 8080:8080 ghcr.io/mwood77/ws4kp-international
+docker run -p 8080:8080 ghcr.io/raxitocl/ws4kp-international-test
 ```
 
-After running this project in either way, pen your web browser: 
+After running this project in either way, open your web browser: 
 - http://localhost:8080/ 
 
 ### Deployment
@@ -351,7 +351,7 @@ I've made several changes to this Weather Star 4000 simulation compared to the o
 * "Flavors" are not present in this simulation. Flavors refer to the order of the weather information that was shown on the original units. Instead, the order of the displays has been fixed and a checkboxes can be used to turn on and off individual displays. The travel forecast has been defaulted to off so only local information shows for new users.
 
 ## Sharing a permalink (bookmarking)
-Selected displays, the forecast city and widescreen setting are sticky from one session to the next. However if you would like to share your exact configuration or bookmark it click the "Copy Permalink" (or get "Get Parmalink") near the bottom of the page. A URL will be copied to your clipboard with all of you selected displays and location (or copy it from the page if your browser doesn't support clipboard transfers directly). You can then share this link or add it to your bookmarks.
+Selected displays, the forecast city and widescreen setting are sticky from one session to the next. However if you would like to share your exact configuration or bookmark it click the "Copy Permalink" (or "Get Permalink") near the bottom of the page. A URL will be copied to your clipboard with all of your selected displays and location (or copy it from the page if your browser doesn't support clipboard transfers directly). You can then share this link or add it to your bookmarks.
 
 ## Kiosk mode
 Kiosk mode can be activated by a checkbox on the page. Note that there is no way out of kiosk mode (except refresh or closing the browser), and the play/pause and other controls will not be available. This is deliberate as a browser's kiosk mode it intended not to be exited or significantly modified.

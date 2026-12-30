@@ -117,7 +117,7 @@ class Radar extends WeatherDisplay {
 
 		if (!window._leafletMap) {
 			console.warn('Map not initialized');
-			return;
+			return null;
 		}
 
 		let markerContent;

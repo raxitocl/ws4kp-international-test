@@ -1,8 +1,7 @@
-import advancedConfigs from './advancedConfig.mjs';
 import { json } from './fetch.mjs';
 
 const openMeteoAdditionalForecastParameters = '&daily=temperature_2m_max,uv_index_max,temperature_2m_min&hourly=temperature_2m,relative_humidity_2m,dew_point_2m,apparent_temperature,precipitation_probability,precipitation,rain,showers,snowfall,snow_depth,weather_code,pressure_msl,surface_pressure,cloud_cover,visibility,evapotranspiration,et0_fao_evapotranspiration,vapour_pressure_deficit,uv_index,uv_index_clear_sky,is_day,sunshine_duration,wet_bulb_temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m&models=best_match&timezone=auto';
-const openMeteoAdditionalForecastParametersMarine = '&hourly=wave_height,wind_wave_direction,swell_wave_height,swell_wave_height,swell_wave_direction,swell_wave_period&timezone=auto&forecast_days=1';
+const openMeteoAdditionalForecastParametersMarine = '&hourly=wave_height,wind_wave_direction,swell_wave_height,swell_wave_direction,swell_wave_period&timezone=auto&forecast_days=1';
 
 const getPoint = async (lat, lon) => {
 	try {
@@ -84,7 +83,7 @@ const getMarinePoint = async (lat, lon) => {
 
 const getGeocoding = async (name) => {
 	try {
-		return await json(`https://geocoding-api.open-meteo.com/v1/search?name=${name}&count=10&language=en&format=json`);
+		return await json(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=10&language=en&format=json`);
 	} catch (error) {
 		console.log(`Unable to get locality with value ${name}`);
 		console.error(error);
@@ -110,15 +109,14 @@ const weatherConditions = [
 
 const getConditionText = (code) => {
 	const conditionIndex = weatherConditions.findIndex((condition) => condition.codes.includes(code));
+	if (conditionIndex === -1) {
+		console.log('unable to determine weather condition from code: ', code);
+		return `unknown weather condition with code: ${code}`;
+	}
+
 	const weatherConditionObject = weatherConditions[conditionIndex];
-
 	const weatherTextIndex = weatherConditionObject.codes.findIndex((conditionCode) => conditionCode === code);
-	const weatherText = weatherConditionObject.text[weatherTextIndex];
-
-	if (conditionIndex !== -1) return weatherText;
-
-	console.log('unable to determine weather condition from code: ', code);
-	return `unknown weather condition with code: ${code}`;
+	return weatherConditionObject.text[weatherTextIndex];
 };
 
 /**

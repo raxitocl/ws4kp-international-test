@@ -12,7 +12,7 @@ export default class RequestValidator {
 		'ID', 'PASSWORD', 'dateutc',
 		'winddir', 'windspeedmph', 'windgustmph', 'windgustdir',
 		'humidity', 'dewptf', 'tempf', 'weather',
-		'UV', 'visibility',
+		'UV', 'visibility', 'baromin',
 	];
 
 	static isValidEcowittStyleBody(body) {
@@ -20,24 +20,25 @@ export default class RequestValidator {
 			return false;
 		}
 
-		if (!this.validWeatherBodyKeys.every((key) => key in body)) {
-			return false;
-		}
-
-		return true;
+		return this.validWeatherBodyKeys.every((key) => Object.prototype.hasOwnProperty.call(body, key));
 	}
 
 	static isValidWuPwsRequest(url) {
-		const urlKeys = Object.keys(url);
+		if (typeof url !== 'object' || url === null) {
+			console.error('Received invalid PWS request object');
+			return false;
+		}
 
-		if (!urlKeys.includes('ID') || !urlKeys.includes('PASSWORD') || !urlKeys.includes('dateutc')) {
-			console.error('Received request with missing required ID, PASSWORD, or dateutc keys');
+		const requiredAuthKeys = ['ID', 'PASSWORD', 'dateutc'];
+		if (!requiredAuthKeys.every((key) => Object.prototype.hasOwnProperty.call(url, key)
+			&& typeof url[key] === 'string' && url[key].trim().length > 0)) {
+			console.error('Received request with missing or empty required ID, PASSWORD, or dateutc keys');
 			return false;
 		}
 
 		const requiredKeys = this.validPwsRequestKeys;
 
-		if (!requiredKeys.every((key) => key in url)) {
+		if (!requiredKeys.every((key) => Object.prototype.hasOwnProperty.call(url, key))) {
 			console.error(`Received request with missing weather data keys. Required keys are: ${requiredKeys.join(', ')}`);
 			return false;
 		}

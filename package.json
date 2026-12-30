@@ -3,8 +3,11 @@
 	"version": "12.0.2",
 	"description": "Welcome to the WeatherStar 4000+ project page!",
 	"main": "index.js",
+	"engines": {
+		"node": ">=20"
+	},
 	"scripts": {
-		"test": "echo \"Error: no test specified\" && exit 1",
+		"test": "node --test",
 		"build:css": "sass --style=compressed ./server/styles/scss/main.scss ./server/styles/main.css",
 		"lint": "eslint ./server/scripts/**/*.mjs",
 		"lint:fix": "eslint --fix ./server/scripts/**/*.mjs",
@@ -25,19 +28,15 @@
 	},
 	"homepage": "https://github.com/mwood77/ws4kp-international#readme",
 	"devDependencies": {
-		"@aws-sdk/client-cloudfront": "^3.609.0",
 		"del": "^7.1.0",
 		"eslint": "^8.2.0",
 		"eslint-config-airbnb-base": "^15.0.0",
 		"eslint-plugin-import": "^2.10.0",
 		"gulp": "^5.0.0",
-		"gulp-awspublish": "^8.0.0",
 		"gulp-concat": "^2.6.1",
 		"gulp-ejs": "^5.1.0",
 		"gulp-htmlmin": "^5.0.1",
 		"gulp-rename": "^2.0.0",
-		"gulp-s3-upload": "^1.7.3",
-		"gulp-sass": "^5.1.0",
 		"gulp-terser": "^2.0.0",
 		"jquery": "^3.6.0",
 		"jquery-touchswipe": "^1.6.19",
