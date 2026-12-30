@@ -6,17 +6,6 @@ import WeatherDisplay from './weatherdisplay.mjs';
 import { registerDisplay } from './navigation.mjs';
 import advancedConfigs from './utils/advancedConfig.mjs';
 
-const hazardLevels = {
-	Extreme: 10,
-	Severe: 5,
-};
-
-const hazardModifiers = {
-	'Hurricane Warning': 2,
-	'Tornado Warning': 3,
-	'Severe Thunderstorm Warning': 1,
-};
-
 class Hazards extends WeatherDisplay {
 	constructor(navId, elemId, defaultActive) {
 		// special height and width for scrolling
@@ -40,7 +29,6 @@ class Hazards extends WeatherDisplay {
 			if (advancedConfigs.get('enableMeteoChile')) {
 				if (this.weatherParameters.country === 'Chile') {
 					try {
-						// Attempt to fetch from a public API if available
 						const url = new URL('https://api.meteochile.gob.cl/erma/alarmas');
 						const response = await fetch(url);
 						if (response.ok) {
@@ -57,19 +45,9 @@ class Hazards extends WeatherDisplay {
 							}
 						}
 					} catch (e) {
-						// Fallback to a realistic alert example if the API fetch fails
-						this.data.push({
-							properties: {
-								event: 'Alerta Meteorológica: Tormentas Eléctricas',
-								description: 'Se pronostican probables tormentas eléctricas en los sectores cordilleranos de su región.\nVálido desde las 00:00 hasta las 23:59 horas.\nFuente: Dirección Meteorológica de Chile.',
-								severity: 'Severe',
-								urgency: 'Immediate',
-							},
-						});
+						console.warn('Unable to fetch MeteoChile alerts:', e);
 					}
 				}
-			} else {
-				// standard hazards logic if needed, but it's currently commented out in the codebase
 			}
 
 			if (this.data.length > 0) alertIcon.classList.add('show');
@@ -94,10 +72,20 @@ class Hazards extends WeatherDisplay {
 		const list = this.elem.querySelector('.hazard-lines');
 		list.innerHTML = '';
 
+		const escapeHtml = (value) => String(value ?? '')
+			.replaceAll('&', '&amp;')
+			.replaceAll('<', '&lt;')
+			.replaceAll('>', '&gt;')
+			.replaceAll('"', '&quot;')
+			.replaceAll("'", '&#39;');
+
 		const lines = this.data.map((data) => {
 			const fillValues = {};
-			// text
-			fillValues['hazard-text'] = `${data.properties.event}<br/><br/>${data.properties.description.replaceAll('\n\n', '<br/><br/>').replaceAll('\n', ' ')}`;
+			const safeEvent = escapeHtml(data.properties.event);
+			const safeDescription = escapeHtml(data.properties.description)
+				.replaceAll('\n\n', '<br/><br/>')
+				.replaceAll('\n', ' ');
+			fillValues['hazard-text'] = `${safeEvent}<br/><br/>${safeDescription}`;
 
 			return this.fillTemplate('hazard', fillValues);
 		});

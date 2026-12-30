@@ -1,3 +1,11 @@
 .git/
-Dockerfile
+.github/
+.agents/
 .vscode/
+Dockerfile
+node_modules/
+docs/
+datagenerators/
+*.py
+*.log
+overview.gif

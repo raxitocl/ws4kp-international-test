@@ -24,17 +24,19 @@ class TravelForecast extends WeatherDisplay {
 		if (customTC) {
 			try {
 				tcLength = JSON.parse(customTC).length;
-			} catch (e) {}
+			} catch (e) {
+				console.warn('Invalid custom travelCities JSON, falling back to default:', e);
+			}
 		}
 		const pagesFloat = tcLength / 4;
-		const pages = Math.floor(pagesFloat) - 2; // first page is already displayed, last page doesn't happen
-		const extra = pages % 1;
+		const pages = Math.max(Math.floor(pagesFloat) - 2, 0); // first page is already displayed, last page doesn't happen
+		const extra = pagesFloat % 1;
 		const timingStep = 75 * 4;
 		this.timing.delay = [150 + timingStep];
 		// add additional pages
 		for (let i = 0; i < pages; i += 1) this.timing.delay.push(timingStep);
-		// add the extra (not exactly 4 pages portion)
-		if (extra !== 0) this.timing.delay.push(Math.round(this.extra * this.cityHeight));
+		// add the extra (not exactly 4 cities per page portion)
+		if (extra !== 0) this.timing.delay.push(Math.round(extra * timingStep));
 		// add the final 3 second delay
 		this.timing.delay.push(150);
 	}

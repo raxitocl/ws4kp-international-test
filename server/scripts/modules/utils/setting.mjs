@@ -173,15 +173,6 @@ class Setting {
 		this.changeAction(this.myValue);
 	}
 
-	textChange(e) {
-		// update the value
-		this.myValue = e.target.value;
-		this.storeToLocalStorage(this.myValue);
-
-		// call the change action
-		this.changeAction(this.myValue);
-	}
-
 	storeToLocalStorage(value) {
 		if (!this.sticky) return;
 		const allSettingsString = localStorage?.getItem(SETTINGS_KEY) ?? '{}';

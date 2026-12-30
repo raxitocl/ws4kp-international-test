@@ -22,24 +22,25 @@ class LocalForecast extends WeatherDisplay {
 			const days = Object.keys(_weatherParameters.forecast).slice(0, 3);
 			const daysWeatherData = Object.values(_weatherParameters.forecast).slice(0, 3);
 
-			const localForecastTextByDay = [];
+			const results = await Promise.all(
+				daysWeatherData.map((dayData, index) => generateLocalForecast(days[index], dayData.hours, _weatherParameters)),
+			);
 
-			for (let index = 0; index < daysWeatherData.length; index += 1) {
-				const result = await generateLocalForecast(days[index], daysWeatherData[index].hours, _weatherParameters);
+			const localForecastTextByDay = results.map((result, index) => {
 				try {
-					localForecastTextByDay.push(JSON.parse(result));
+					return JSON.parse(result);
 				} catch (e) {
 					console.error('Failed to parse local forecast result', e);
-					// push a fallback object so it doesn't crash the render
-					localForecastTextByDay.push({
+					// return a fallback object so it doesn't crash the render
+					return {
 						date: days[index],
 						periods: {
 							morning: { period: 'MORNING', text: 'FORECAST UNAVAILABLE' },
 							night: { period: 'NIGHT', text: 'FORECAST UNAVAILABLE' },
 						},
-					});
+					};
 				}
-			}
+			});
 
 			const conditions = [];
 
