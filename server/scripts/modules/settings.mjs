@@ -220,8 +220,8 @@ const init = () => {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-	document.documentElement.setAttribute('data-loaded', 'true');
 	init();
+	document.documentElement.setAttribute('data-loaded', 'true');
 });
 
 export default settings;
