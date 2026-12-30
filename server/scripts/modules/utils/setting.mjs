@@ -34,10 +34,6 @@ class Setting {
 			urlState = urlValue;
 			this.myValue = urlState;
 		}
-		if (type === 'text' && urlValue !== undefined) {
-			urlState = urlValue;
-			this.myValue = urlState;
-		}
 
 		// get existing value if present
 		const storedValue = urlState ?? this.getFromLocalStorage();
